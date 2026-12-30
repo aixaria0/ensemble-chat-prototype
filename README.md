@@ -3,7 +3,7 @@
 Ask once, get answered by an **empire** of free large language models.
 
 Your question is fanned out to several free/open models **in parallel**; a judge
-model then merges their strongest points into a single, most-accurate answer.
+model then synthesizes their candidate responses into one answer, with the original responses available for inspection. This is an ensemble workflow, not a guarantee of improved factual accuracy.
 All of this is presented through a clean, minimalistic, ChatGPT-style chat UI.
 
 > Runs out of the box with **no API keys** thanks to a built-in mock provider.
@@ -20,7 +20,7 @@ All of this is presented through a clean, minimalistic, ChatGPT-style chat UI.
                                        ▼
                               judge / synthesis
                                        ▼
-                            one best, merged answer  ──► streamed to the UI
+                            one synthesized answer  ──► streamed to the UI
 ```
 
 - **Fan-out** — the prompt is sent to every member model concurrently.
@@ -65,7 +65,7 @@ npm run dev:web
 Open http://localhost:5080 and start chatting. With no keys, the built-in
 **mock** models answer so you can see the full fan-out + synthesis pipeline.
 
-## Enabling real free models
+## Enabling external or local models
 
 Copy the example env file and fill in what you have:
 
@@ -75,16 +75,16 @@ cp server/.env.example server/.env
 
 ### Option A — OpenRouter (one key, many free models)
 
-******. Create a free key at https://openrouter.ai/keys
+1. Create an API key at https://openrouter.ai/keys
 2. Set `OPENROUTER_API_KEY` in `server/.env`
 
-Free models used by default (see `server/models.json`, ids ending in `:free`):
+Model identifiers in the retained default configuration (see `server/models.json`, ids ending in `:free`):
 `meta-llama/llama-3.1-8b-instruct`, `qwen/qwen-2.5-7b-instruct`,
-`google/gemma-2-9b-it`, with `meta-llama/llama-3.3-70b-instruct` as the judge.
+`google/gemma-2-9b-it`, with `meta-llama/llama-3.3-70b-instruct` as the judge. Availability, quotas and pricing are provider-dependent.
 
 ### Option B — Ollama (fully local, no key, no cost)
 
-******. Install Ollama from https://ollama.com
+1. Install Ollama from https://ollama.com
 2. Pull some models: `ollama pull llama3 && ollama pull qwen2 && ollama pull mistral`
 3. In `server/.env` set `ENABLE_OLLAMA=true` (defaults to `http://localhost:11434`)
 
